@@ -1,0 +1,78 @@
+     Join tables
+
+  1, Create 2 tables shopping and order. Use Left join to get the details.]
+
+create table employee (
+employee_id int auto_increment primary key,
+name varchar(100),
+department_id int
+);
+
+create TABLE departments (
+department_id int auto_increment primary key,
+department_name varchar(100)
+);
+insert into employee (name,department_id) values
+('alile',1),
+('boxz',2),
+('charan',3),
+('donglee',4),
+('eye',null);
+
+insert into departments (department_name) values ("HR"),("finance"),("quality"),("operater");
+
+insert into departments (department_name) values ("management");
+
+select employee.employee_id,employee.name,
+departments.department_name,departments.department_id
+from employee
+inner join departments
+on employee.department_id = departments.department_id;
+
+
+# left join:
+
+select employee.employee_id,employee.name,
+departments.department_name,departments.department_id
+from employee
+left join departments
+on employee.department_id = departments.department_id;
+
+
+____________ XX ____________ 
+
+
+2, create 2 tables college and schools. Use Full join to get the details.
+
+CREATE TABLE College (
+    Id INT,
+    Name VARCHAR(50),
+    City VARCHAR(30)
+);
+CREATE TABLE Schools (
+    Id INT,
+    Name VARCHAR(50),
+    City VARCHAR(30)
+);
+
+
+INSERT INTO College VALUES
+(1, 'ABC College', 'Chennai'),
+(2, 'XYZ College', 'Bangalore'),
+(3, 'LMN College', 'Hyderabad');
+
+INSERT INTO Schools VALUES
+(2, 'Green Valley School', 'Bangalore'),
+(3, 'Sunrise School', 'Hyderabad'),
+(4, 'Hill View School', 'Delhi');
+
+
+SELECT
+    College.Id AS College_Id,
+    College.Name AS College_Name,
+    Schools.Id AS School_Id,
+    Schools.Name AS School_Name,
+    COALESCE(College.City, Schools.City) AS City
+FROM College
+FULL JOIN Schools
+ON College.Id = Schools.Id;
